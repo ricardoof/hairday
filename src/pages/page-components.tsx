@@ -11,7 +11,7 @@ import SunHorizonIcon from "../assets/icons/sun-horizon.svg?react";
 import UserSquareIcon from "../assets/icons/user-square.svg?react";
 import Text from "../components/text";
 import ButtonIcon from "../components/button-icon";
-import InputText from "../components/input-text";
+import Input from "../components/input";
 import TimeSelect from "../components/time-select";
 import Header from "../core-components/header";
 
@@ -47,8 +47,9 @@ export default function PageComponents() {
                 <ButtonIcon icon={TrashIcon} />
             </div>
 
-            <div>
-                <InputText placeholder="NOME DO CLIENTE" />
+            <div className="flex gap-1">
+                <Input icon={UserSquareIcon} placeholder="NOME DO CLIENTE" />
+                <Input type="date" icon={CalendarBlankIcon} iconRight={CaretDownIcon} />
             </div>
 
             <div className="flex gap-2">
