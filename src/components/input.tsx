@@ -22,7 +22,7 @@ export default function Input({ icon, iconRight, className, ...props }: InputPro
                 ref={inputRef}
                 className={cx(
                     textVariants(),
-                    "flex-1 bg-transparent outline-none",
+                    "flex-1 min-w-0 bg-transparent outline-none",
                     "text-gray-200 placeholder:text-gray-400",
                     "[&::-webkit-calendar-picker-indicator]:hidden scheme-dark"
                 )}
@@ -32,7 +32,7 @@ export default function Input({ icon, iconRight, className, ...props }: InputPro
                 <button
                     type="button"
                     onClick={() => inputRef.current?.showPicker()}
-                    className="cursor-pointer text-gray-300"
+                    className="cursor-pointer text-gray-300 ml-2"
                 >
                     <Icon svg={iconRight} />
                 </button>
