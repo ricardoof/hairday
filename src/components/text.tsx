@@ -4,7 +4,7 @@ import React from "react";
 export const textVariants = cva(`font-sans`, {
     variants: {
         variant: {
-            "title-lg": "text-title-lg font-bold",
+            "title-lg": "text-2xl font-bold",
             "title-md": "text-base leading-6 font-bold",
             "title-sm": "text-sm leading-5 font-bold",
             "text-md":  "text-base leading-6",

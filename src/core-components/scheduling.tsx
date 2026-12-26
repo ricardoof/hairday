@@ -6,12 +6,33 @@ import UserSquareIcon from "../assets/icons/user-square.svg?react";
 import Header from "./header";
 import TimeSelect from "../components/time-select";
 import Button from "../components/button";
+import { useState } from "react";
+import useSchedules from "../hooks/use-schedules";
 
 export default function Scheduling() {
+    const [date, setDate] = useState("");
+    const [hour, setHour] = useState("");
+    const [name, setName] = useState("");
+    const { schedules, createSchedule } = useSchedules();
+    const bookedHours = schedules.filter((s) => s.date === date).map((s) => s.hour);
+
+    function handleSubmit(e: React.FormEvent) {
+        e.preventDefault();
+        createSchedule({ date, hour, name });
+        setHour("");
+        setName("");
+    }
+
+    const periods = [
+        { title: "Manhã", hours: ["09:00", "10:00", "11:00", "12:00"] },
+        { title: "Tarde", hours: ["13:00", "14:00", "15:00", "16:00", "17:00", "18:00"] },
+        { title: "Noite", hours: ["19:00", "20:00", "21:00"] },
+    ];
+
     return (
         <section className="relative">
             <Header />
-            <div className="flex flex-col  bg-gray-700 w-lg rounded-xl p-20 m-3 gap-8">
+            <form onSubmit={handleSubmit} className="flex flex-col  bg-gray-700 w-lg rounded-xl p-20 m-3 gap-8">
                 <div className="flex flex-col gap-3">
                     <Text className="text-gray-100" variant="title-lg">Agende um atendimento</Text>
                     <Text className="text-gray-300" variant="text-sm">Selecione data, horário e informe o nome do cliente para criar o agendamento</Text>
@@ -19,45 +40,51 @@ export default function Scheduling() {
 
                 <div className="flex flex-col gap-2">
                     <Text className="text-gray-200" variant="title-md">Data</Text>
-                    <Input type="date" icon={CalendarBlankIcon} iconRight={CaretDownIcon} />
+                    <Input
+                        type="date"
+                        value={date}
+                        icon={CalendarBlankIcon}
+                        iconRight={CaretDownIcon}
+                        onChange={(e) => setDate(e.target.value)}
+                    />
                 </div>
 
                 <div className="flex flex-col gap-2">
                     <Text className="text-gray-200" variant="title-md">Horários</Text>
 
-                    <Text className="text-gray-300" variant="text-sm">Manhã</Text>
-                    <div className="flex flex-wrap gap-2">
-                        <TimeSelect value="9:00">9:00</TimeSelect>
-                        <TimeSelect value="10:00">10:00</TimeSelect>
-                        <TimeSelect value="11:00">11:00</TimeSelect>
-                        <TimeSelect value="12:00">12:00</TimeSelect>
-                    </div>
-
-                    <Text className="text-gray-300" variant="text-sm">Tarde</Text>
-                    <div className="flex flex-wrap gap-2">
-                        <TimeSelect value="13:00">13:00</TimeSelect>
-                        <TimeSelect value="14:00">14:00</TimeSelect>
-                        <TimeSelect value="15:00">15:00</TimeSelect>
-                        <TimeSelect value="16:00">16:00</TimeSelect>
-                        <TimeSelect value="17:00">17:00</TimeSelect>
-                        <TimeSelect value="18:00">18:00</TimeSelect>
-                    </div>
-
-                    <Text className="text-gray-300" variant="text-sm">Noite</Text>
-                    <div className="flex flex-wrap gap-2">
-                        <TimeSelect value="19:00">19:00</TimeSelect>
-                        <TimeSelect value="20:00">20:00</TimeSelect>
-                        <TimeSelect value="21:00">21:00</TimeSelect>
-                    </div>
+                    {periods.map((period) => (
+                        <div key={period.title} className="flex flex-col gap-2">
+                            <Text className="text-gray-300" variant="text-sm">{period.title}</Text>
+                            <div className="flex flex-wrap gap-2">
+                                {period.hours.map((time) => (
+                                    <TimeSelect key={time} value={time} checked={hour === time} onChange={() => setHour(time)} disabled={bookedHours.includes(time)}>
+                                        {time}
+                                    </TimeSelect>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
                 </div>
 
                 <div className="flex flex-col gap-2">
                     <Text className="text-gray-200" variant="title-md">Cliente</Text>
-                    <Input icon={UserSquareIcon} placeholder="Helena Souza" />
+                    <Input
+                        icon={UserSquareIcon}
+                        placeholder="Helena Souza"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                    />
                 </div>
 
-                <Button className="mt-4" variant="primary">Agendar</Button>
-            </div>
-        </section>
+                <Button
+                    type="submit"
+                    className="mt-4"
+                    variant="primary"
+                    disabled={!date || !hour || !name}
+                >
+                    Agendar
+                </Button>
+            </form>
+        </section >
     )
 }
