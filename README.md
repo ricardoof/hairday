@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# HairDay
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação de agendamento para salões de beleza e barbearias. Permite marcar atendimentos por data e horário e consultar a agenda do dia, dividida em manhã, tarde e noite.
 
-Currently, two official plugins are available:
+Projeto desenvolvido durante a formação em React da [Rocketseat](https://www.rocketseat.com.br/).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**🔗 Deploy:** [hairday-virid.vercel.app](https://hairday-virid.vercel.app/)
 
-## React Compiler
+![Tela do HairDay](public/screenshot.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
+- Agendar um atendimento informando data, horário e nome do cliente
+- Horários organizados por período (manhã, tarde e noite)
+- Horários já ocupados na data escolhida ficam indisponíveis
+- Agenda com os atendimentos do dia selecionado, separados por período
+- Exclusão de agendamentos
+- Dados salvos no `localStorage` do navegador, mantidos ao recarregar a página
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tecnologias
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [React](https://react.dev/) com [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [use-local-storage](https://github.com/nas5w/use-local-storage) para persistir os agendamentos
+- [React Router](https://reactrouter.com/)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Como rodar localmente
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Pré-requisito: [Node.js](https://nodejs.org/) instalado.
 
+```bash
+git clone https://github.com/ricardoof/hairday.git
+cd hairday
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+A aplicação fica disponível em `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Estrutura
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```
+src/
+├── assets/           # Ícones e imagens (SVG)
+├── components/       # Componentes reutilizáveis (Button, Input, Text, TimeSelect...)
+├── core-components/  # Seções da página (Header, Scheduling, Agenda)
+├── helpers/          # Funções utilitárias (getPeriod)
+├── hooks/            # Hooks de agendamentos e localStorage
+├── models/           # Tipos e constantes (Schedule)
+└── pages/            # Páginas
 ```
